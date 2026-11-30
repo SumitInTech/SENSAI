@@ -1,0 +1,23 @@
+name: sensai
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sensai-postgres
+    environment:
+      POSTGRES_DB: SENSAI
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - sensai_pg_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d SENSAI"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sensai_pg_data:
