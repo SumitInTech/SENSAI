@@ -1,0 +1,28 @@
+# IDE & Editor
+.idea/
+.vscode/
+*.iml
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment files (keep templates tracked)
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+
+# Machine-specific Gradle JDK config
+backend/gradle.properties
+
+# Build & Dependency Artifacts
+node_modules/
+.next/
+out/
+build/
+.gradle/
+bin/
+*.tsbuildinfo
