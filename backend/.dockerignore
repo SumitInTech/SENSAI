@@ -1,0 +1,11 @@
+.gradle/
+gradle.properties
+build/
+bin/
+.env*
+.idea/
+.vscode/
+*.log
+.git/
+.gitattributes
+.gitignore
