@@ -7,7 +7,6 @@ import { AlertCircle } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { BrandMark } from "@/components/layout/app-shell";
-import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -55,7 +54,6 @@ const LoginContent = () => {
               hoverRadius={190}         // Spotlight radius in pixels (default: 260px)
               hoverScale={1.05}         // Magnification zoom under cursor (1.05 = 5% scaleup)
               hoverColorLight="#2563eb" // Glowing line color in Light mode
-              hoverColorDark="#38bdf8"  // Glowing line color in Dark mode (e.g. #38bdf8 cyan, #818cf8 indigo, #34d399 emerald)
               gridSize={40}             // Grid cell size in px (default: 48px / 3rem)
             />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(9,105,218,0.08),rgba(255,255,255,0))] dark:bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(88,166,255,0.1),rgba(13,17,23,0))]" />
@@ -64,7 +62,6 @@ const LoginContent = () => {
         <Link href="/">
           <BrandMark />
         </Link>
-        <ModeToggle />
       </header>
 
       <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-10">

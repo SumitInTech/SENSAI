@@ -16,7 +16,6 @@ import {
 
 import { SensaiIcon, SensaiWordmark } from "@/components/icons/sensai-icon";
 import { GitHubIcon } from "@/components/icons/github-icon";
-import { ModeToggle } from "@/components/ui/mode-toggle";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -98,7 +97,6 @@ export default function HomePage() {
 
           {/* Right Controls */}
           <div className="flex items-center gap-3">
-            <ModeToggle />
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger className="group flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-2.5 text-xs font-medium text-foreground transition-all hover:border-primary/40 hover:bg-muted outline-none cursor-pointer active:scale-95">
@@ -300,7 +298,6 @@ export default function HomePage() {
           hoverRadius={190}
           hoverScale={1.05}
           hoverColorLight="#d97706"
-          hoverColorDark="#fbbf24"
           gridSize={40}
         />
 

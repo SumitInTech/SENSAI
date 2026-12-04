@@ -1,9 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
-
-const emptySubscribe = () => () => {};
+import React, { useEffect, useRef, useState } from "react";
 
 interface InteractiveGridBackgroundProps {
   /** Opacity of the base blueprint grid (0.0 to 1.0). Default is 0.3 */
@@ -16,8 +13,6 @@ interface InteractiveGridBackgroundProps {
   hoverScale?: number;
   /** Custom line color on hover for light mode (e.g. "#2563eb", "#3b82f6", "#10b981") */
   hoverColorLight?: string;
-  /** Custom line color on hover for dark mode (e.g. "#38bdf8", "#60a5fa", "#34d399") */
-  hoverColorDark?: string;
   /** Size of each grid cell in pixels. Default is 48px (3rem) */
   gridSize?: number;
   className?: string;
@@ -29,25 +24,16 @@ export function InteractiveGridBackground({
   hoverOpacity = 0.9,
   hoverScale = 1.05,
   hoverColorLight = "#2563eb",
-  hoverColorDark = "#38bdf8",
   gridSize = 48,
   className = "",
 }: InteractiveGridBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { resolvedTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
 
   // Mouse coordinates relative to container
   const mousePos = useRef({ x: -1000, y: -1000 });
   const targetPos = useRef({ x: -1000, y: -1000 });
   const [isInside, setIsInside] = useState(false);
   const [renderPos, setRenderPos] = useState({ x: -1000, y: -1000 });
-
-  const isDark = mounted && resolvedTheme === "dark";
 
   useEffect(() => {
     let animId: number;
@@ -124,8 +110,8 @@ export function InteractiveGridBackground({
     };
   }, []);
 
-  // Active color based on current resolved theme
-  const activeHoverColor = isDark ? hoverColorDark : hoverColorLight;
+  // Light-only hover color
+  const activeHoverColor = hoverColorLight;
   const haloRadius = Math.round(hoverRadius * 1.4);
 
   // Compute background offset so scaled grid lines align with base grid at cursor center
@@ -149,9 +135,8 @@ export function InteractiveGridBackground({
         className="absolute inset-0 transition-opacity duration-300"
         style={{
           opacity,
-          backgroundImage: isDark
-            ? "linear-gradient(to right, rgba(51, 65, 85, 0.7) 1px, transparent 1px), linear-gradient(to bottom, rgba(51, 65, 85, 0.7) 1px, transparent 1px)"
-            : "linear-gradient(to right, rgba(203, 213, 225, 0.95) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.95) 1px, transparent 1px)",
+          backgroundImage:
+            "linear-gradient(to right, rgba(203, 213, 225, 0.95) 1px, transparent 1px), linear-gradient(to bottom, rgba(203, 213, 225, 0.95) 1px, transparent 1px)",
           backgroundSize: `${gridSize}px ${gridSize}px`,
         }}
       />
@@ -165,9 +150,7 @@ export function InteractiveGridBackground({
           maskImage: `radial-gradient(${haloRadius}px circle at ${renderPos.x}px ${renderPos.y}px, black 0%, transparent 80%)`,
           backgroundImage: `linear-gradient(to right, ${activeHoverColor} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${activeHoverColor} 1.5px, transparent 1.5px)`,
           backgroundSize: `${gridSize}px ${gridSize}px`,
-          filter: isDark
-            ? "drop-shadow(0 0 4px rgba(56, 189, 248, 0.7))"
-            : "drop-shadow(0 0 3px rgba(37, 99, 235, 0.5))",
+          filter: "drop-shadow(0 0 3px rgba(37, 99, 235, 0.5))",
         }}
       />
 
@@ -194,9 +177,7 @@ export function InteractiveGridBackground({
             backgroundImage: `linear-gradient(to right, ${activeHoverColor} 1.5px, transparent 1.5px), linear-gradient(to bottom, ${activeHoverColor} 1.5px, transparent 1.5px)`,
             backgroundSize: `${gridSize}px ${gridSize}px`,
             backgroundPosition: `${bgOffsetX}px ${bgOffsetY}px`,
-            filter: isDark
-              ? "drop-shadow(0 0 6px rgba(56, 189, 248, 0.8))"
-              : "drop-shadow(0 0 4px rgba(37, 99, 235, 0.6))",
+            filter: "drop-shadow(0 0 4px rgba(37, 99, 235, 0.6))",
           }}
         />
 
@@ -204,9 +185,8 @@ export function InteractiveGridBackground({
         <div
           className="absolute inset-0"
           style={{
-            background: isDark
-              ? "radial-gradient(circle at center, rgba(56, 189, 248, 0.22) 0%, rgba(99, 102, 241, 0.1) 45%, transparent 75%)"
-              : "radial-gradient(circle at center, rgba(37, 99, 235, 0.18) 0%, rgba(147, 197, 253, 0.08) 45%, transparent 75%)",
+            background:
+              "radial-gradient(circle at center, rgba(37, 99, 235, 0.18) 0%, rgba(147, 197, 253, 0.08) 45%, transparent 75%)",
           }}
         />
       </div>

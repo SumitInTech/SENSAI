@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, ChevronRight, FolderGit2, Laptop, LayoutDashboard, LogOut, Menu, Moon, Search, Settings, Sun, X } from "lucide-react";
+import { ChevronRight, FolderGit2, LayoutDashboard, LogOut, Menu, Search, Settings, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "next-themes";
 
 import { SensaiIcon, SensaiWordmark } from "@/components/icons/sensai-icon";
 import { useCurrentUser, useLogout } from "@/hooks/use-auth";
@@ -17,9 +16,6 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -41,7 +37,6 @@ export function AppShell({
   const router = useRouter();
   const { data: user } = useCurrentUser();
   const logout = useLogout();
-  const { theme, setTheme, resolvedTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -119,7 +114,7 @@ export function AppShell({
             </nav>
           </div>
 
-          {/* Right section: Search, Theme Toggle, User Profile, Mobile Menu */}
+          {/* Right section: Search, User Profile, Mobile Menu */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Quick search input (desktop) */}
             <form
@@ -201,49 +196,6 @@ export function AppShell({
                   <Settings className="size-3 text-muted-foreground" />
                   Settings
                 </DropdownMenuItem>
-                <DropdownMenuSeparator className="-mx-0.5 my-0.5" />
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger className="px-2 py-1 text-[11px] rounded-md cursor-pointer gap-2">
-                    {resolvedTheme === "dark" ? (
-                      <Moon className="size-3 text-primary" />
-                    ) : (
-                      <Sun className="size-3 text-amber-500" />
-                    )}
-                    <span>Theme</span>
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent className="min-w-28 rounded-lg p-0.5 border border-border bg-popover text-popover-foreground shadow-md">
-                    <DropdownMenuItem
-                      onClick={() => setTheme("light")}
-                      className="flex items-center justify-between px-2 py-1 text-[11px] rounded-md cursor-pointer"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <Sun className="size-3 text-amber-500" />
-                        <span>Light</span>
-                      </div>
-                      {theme === "light" && <Check className="size-3 text-primary" />}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => setTheme("dark")}
-                      className="flex items-center justify-between px-2 py-1 text-[11px] rounded-md cursor-pointer"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <Moon className="size-3 text-primary" />
-                        <span>Dark</span>
-                      </div>
-                      {theme === "dark" && <Check className="size-3 text-primary" />}
-                    </DropdownMenuItem>
-                    <DropdownMenuItem
-                      onClick={() => setTheme("system")}
-                      className="flex items-center justify-between px-2 py-1 text-[11px] rounded-md cursor-pointer"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <Laptop className="size-3 text-muted-foreground" />
-                        <span>System</span>
-                      </div>
-                      {theme === "system" && <Check className="size-3 text-primary" />}
-                    </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
                 <DropdownMenuSeparator className="-mx-0.5 my-0.5" />
                 <DropdownMenuItem
                   onClick={() => logout.mutate()}
