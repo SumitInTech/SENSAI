@@ -2,7 +2,7 @@
 
 import React from "react";
 import { GitHubIcon } from "@/components/icons/github-icon";
-import { XIcon } from "@/components/icons/x-icon";
+import { LinkedInIcon } from "@/components/icons/linkedin-icon";
 
 export function LandingFooter() {
   return (
@@ -14,8 +14,8 @@ export function LandingFooter() {
           SENSAI is the codebase companion you&apos;ve been searching for.
         </p>
 
-        {/* GitHub and X (Twitter) Social Links */}
-        <div className="mt-5 flex items-center gap-3">
+        {/* GitHub and LinkedIn Social Links */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <a
             href="https://github.com/SumitInTech"
             target="_blank"
@@ -28,14 +28,14 @@ export function LandingFooter() {
           </a>
 
           <a
-            href="https://x.com/SumitInTech"
+            href="https://linkedin.com/in/sumit-kumar-86a635349"
             target="_blank"
             rel="noreferrer"
-            aria-label="SumitInTech on X"
+            aria-label="Sumit Kumar on LinkedIn"
             className="group flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:bg-muted transition-all duration-150 active:scale-95"
           >
-            <XIcon className="size-3.5 text-muted-foreground group-hover:text-foreground transition-transform duration-150 group-hover:scale-110" />
-            <span>Twitter / X (@SumitInTech)</span>
+            <LinkedInIcon className="size-3.5 text-muted-foreground group-hover:text-foreground transition-transform duration-150 group-hover:scale-110" />
+            <span>LinkedIn (Sumit Kumar)</span>
           </a>
         </div>
 
